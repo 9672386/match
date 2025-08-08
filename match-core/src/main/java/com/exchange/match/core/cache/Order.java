@@ -58,6 +58,10 @@ public class Order {
     public static final int ORDER_TYPE_FOK = 4;       // Fill or Kill
     public static final int ORDER_TYPE_GTC = 5;       // Good Till Cancel
     
+    // 订单方向常量
+    public static final int SIDE_BUY = 1;            // 买入
+    public static final int SIDE_SELL = 2;           // 卖出
+    
     // 订单状态常量
     public static final int STATUS_PENDING = 1;       // 待处理
     public static final int STATUS_PARTIAL = 2;       // 部分成交

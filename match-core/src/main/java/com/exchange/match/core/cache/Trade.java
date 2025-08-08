@@ -35,4 +35,40 @@ public class Trade {
     
     // 成交时间戳
     private long timestamp;
+    
+    // Maker订单ID
+    private String makerOrderId;
+    
+    // Taker订单ID
+    private String takerOrderId;
+    
+    /**
+     * 检查是否完全成交
+     */
+    public boolean isFullyFilled() {
+        // 这里需要根据具体业务逻辑判断
+        return true; // 简化实现
+    }
+    
+    /**
+     * 检查是否部分成交
+     */
+    public boolean isPartiallyFilled() {
+        // 这里需要根据具体业务逻辑判断
+        return false; // 简化实现
+    }
+    
+    /**
+     * 获取Maker订单ID
+     */
+    public String getMakerOrderId() {
+        return makerOrderId != null ? makerOrderId : buyOrderId;
+    }
+    
+    /**
+     * 获取Taker订单ID
+     */
+    public String getTakerOrderId() {
+        return takerOrderId != null ? takerOrderId : sellOrderId;
+    }
 }

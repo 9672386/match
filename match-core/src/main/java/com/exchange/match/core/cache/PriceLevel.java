@@ -140,4 +140,16 @@ public class PriceLevel {
             lock.readLock().unlock();
         }
     }
+    
+    /**
+     * 获取所有订单
+     */
+    public ConcurrentLinkedQueue<Order> getOrders() {
+        lock.readLock().lock();
+        try {
+            return new ConcurrentLinkedQueue<>(orders);
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
 }
