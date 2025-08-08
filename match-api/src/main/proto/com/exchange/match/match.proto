@@ -1,0 +1,132 @@
+syntax = "proto3";
+
+package com.exchange.match;
+
+option java_multiple_files = true;
+option java_package = "com.exchange.match.proto";
+option java_outer_classname = "MatchProto";
+
+// 订单类型
+enum OrderType {
+  UNKNOWN_ORDER_TYPE = 0;
+  MARKET = 1;  // 市价单
+  LIMIT = 2;   // 限价单
+  STOP = 3;    // 止损单
+}
+
+// 订单方向
+enum OrderSide {
+  UNKNOWN_ORDER_SIDE = 0;
+  BUY = 1;     // 买入
+  SELL = 2;    // 卖出
+}
+
+// 订单状态
+enum OrderStatus {
+  UNKNOWN_ORDER_STATUS = 0;
+  PENDING = 1;     // 待处理
+  PARTIAL = 2;     // 部分成交
+  FILLED = 3;      // 完全成交
+  CANCELLED = 4;   // 已取消
+  REJECTED = 5;    // 已拒绝
+}
+
+// 订单消息
+message Order {
+  string order_id = 1;           // 订单ID
+  string user_id = 2;            // 用户ID
+  string symbol = 3;             // 交易对
+  OrderType order_type = 4;      // 订单类型
+  OrderSide side = 5;            // 订单方向
+  double quantity = 6;           // 数量
+  double price = 7;              // 价格（市价单为0）
+  OrderStatus status = 8;        // 订单状态
+  double filled_quantity = 9;    // 已成交数量
+  double average_price = 10;     // 平均成交价格
+  int64 timestamp = 11;          // 时间戳
+  string client_order_id = 12;   // 客户端订单ID
+}
+
+// 成交消息
+message Trade {
+  string trade_id = 1;           // 成交ID
+  string order_id = 2;           // 订单ID
+  string symbol = 3;             // 交易对
+  OrderSide side = 4;            // 成交方向
+  double quantity = 5;           // 成交数量
+  double price = 6;              // 成交价格
+  int64 timestamp = 7;           // 时间戳
+  string maker_order_id = 8;     // 挂单订单ID
+  string taker_order_id = 9;     // 吃单订单ID
+}
+
+// 市场深度消息
+message MarketDepth {
+  string symbol = 1;             // 交易对
+  repeated PriceLevel bids = 2;  // 买单深度
+  repeated PriceLevel asks = 3;  // 卖单深度
+  int64 timestamp = 4;           // 时间戳
+}
+
+// 价格档位
+message PriceLevel {
+  double price = 1;              // 价格
+  double quantity = 2;           // 数量
+}
+
+// 订单请求
+message OrderRequest {
+  string user_id = 1;            // 用户ID
+  string symbol = 2;             // 交易对
+  OrderType order_type = 3;      // 订单类型
+  OrderSide side = 4;            // 订单方向
+  double quantity = 5;           // 数量
+  double price = 6;              // 价格
+  string client_order_id = 7;    // 客户端订单ID
+}
+
+// 订单响应
+message OrderResponse {
+  bool success = 1;              // 是否成功
+  string message = 2;            // 消息
+  Order order = 3;               // 订单信息
+}
+
+// 取消订单请求
+message CancelOrderRequest {
+  string order_id = 1;           // 订单ID
+  string user_id = 2;            // 用户ID
+}
+
+// 取消订单响应
+message CancelOrderResponse {
+  bool success = 1;              // 是否成功
+  string message = 2;            // 消息
+  Order order = 3;               // 订单信息
+}
+
+// 查询订单请求
+message QueryOrderRequest {
+  string order_id = 1;           // 订单ID
+  string user_id = 2;            // 用户ID
+}
+
+// 查询订单响应
+message QueryOrderResponse {
+  bool success = 1;              // 是否成功
+  string message = 2;            // 消息
+  Order order = 3;               // 订单信息
+}
+
+// 查询市场深度请求
+message QueryMarketDepthRequest {
+  string symbol = 1;             // 交易对
+  int32 depth = 2;               // 深度数量
+}
+
+// 查询市场深度响应
+message QueryMarketDepthResponse {
+  bool success = 1;              // 是否成功
+  string message = 2;            // 消息
+  MarketDepth market_depth = 3;  // 市场深度
+}
